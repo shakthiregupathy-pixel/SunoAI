@@ -1,0 +1,14 @@
+services:
+  suno-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: suno-ai:latest
+    container_name: suno-ai
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # Optional: only needed if you rebuild with VITE_* vars baked in.
+    # environment:
+    #   - VITE_API_URL=https://api.example.com
+    #   - VITE_AI_API_KEY=your-key-here
